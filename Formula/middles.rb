@@ -1,8 +1,8 @@
 class Middles < Formula
   desc "Policy-enforcing package registry proxy"
   homepage "https://github.com/rezen/middles"
-  url "https://github.com/rezen/middles/archive/refs/tags/v0.2.2.tar.gz"
-  sha256 "7ff6a199a4c08fb2f56a169d8dc63970f2d6bbf46eece39bdad34c7d9e414c14"
+  url "https://github.com/rezen/middles/archive/refs/tags/v0.2.3.tar.gz"
+  sha256 "9376028cbb41543fa416c1c528aa167f0cc31cf747ac53597a9fdd9467242052"
   license "MIT"
 
   depends_on "rust" => :build
