@@ -39,7 +39,7 @@ status=0
 # It is pointed at Formula only: on shell scripts it applies Homebrew's internal
 # shfmt style, which does not suit the scripts here.
 printf '==> brew style\n'
-brew style "${fix[@]}" Formula || status=1
+brew style ${fix[@]+"${fix[@]}"} Formula || status=1
 
 printf '==> shellcheck\n'
 shellcheck scripts/*.sh || status=1
