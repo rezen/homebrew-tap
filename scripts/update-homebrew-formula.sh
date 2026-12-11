@@ -48,7 +48,7 @@ members=$(tar -tzf "$archive")
 archive_root=$(printf '%s\n' "$members" | sed -n '1{s@/.*@@;p;}')
 
 # Verify the version the archive declares, for the manifests we know how to read.
-if printf '%s\n' "$members" | grep -qx "$archive_root/Cargo.toml"; then
+if grep -qx "$archive_root/Cargo.toml" <<<"$members"; then
   archive_version=$(tar -xOzf "$archive" "$archive_root/Cargo.toml" | perl -ne '
     if (/^\s*\[([^\]]+)\]\s*$/) { $section = $1; next }
     if (/^\s*version\s*=\s*"([^"]+)"/) {

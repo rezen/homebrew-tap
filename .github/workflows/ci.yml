@@ -42,6 +42,8 @@ jobs:
       # std_cargo_fetch_args, which arrived in Homebrew 7.0.5.
       - run: brew update
       - run: brew tap rezen/tap "$GITHUB_WORKSPACE"
+      # Current Homebrew refuses to load formulae from a tap until it is trusted.
+      - run: brew trust rezen/tap
       - run: brew audit --strict --formula rezen/tap/${{ matrix.formula }}
       - run: brew install --build-from-source rezen/tap/${{ matrix.formula }}
       - run: brew test rezen/tap/${{ matrix.formula }}
